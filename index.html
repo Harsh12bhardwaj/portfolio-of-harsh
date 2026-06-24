@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harsh Bhardwaj — Full Stack &amp; Machine Learning Engineer</title>
+  <meta name="description" content="Portfolio of Harsh Bhardwaj, a Computer Science student at SRM IST specializing in backend systems, SaaS architectures, and machine learning pipelines. SAP Certified ABAP Cloud developer."/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Theme color variables - Cyber Indigo / Blue / Purple */
+      --bg:        #030712; /* Slate 950 */
+      --bg1:       #080c18; 
+      --bg2:       #0f172a; /* Slate 900 */
+      --surface:   #1e293b; /* Slate 800 */
+      --surface2:  #334155; /* Slate 700 */
+      --surface3:  #475569; /* Slate 600 */
+
+      --text:      #f8fafc;
+      --text2:     #94a3b8;
+      --text3:     #64748b;
+
+      --indigo:    #6366f1;
+      --cyan:      #06b6d4;
+      --purple:    #a855f7;
+      --mint:      #10b981;
+      --rose:      #f43f5e;
+
+      --border:    rgba(255, 255, 255, 0.08);
+      --border2:   rgba(255, 255, 255, 0.03);
+      --r:         14px;
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Satoshi', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      animation: grainAnim .15s steps(1) infinite;
+    }
+
+    @keyframes grainAnim {
+      0% { background-position: 0 0 }
+      25% { background-position: -70px -30px }
+      50% { background-position: 50px 60px }
+      75% { background-position: -30px 80px }
+      100% { background-position: 70px -60px }
+    }
+
+    #bgc {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #cur, #cur2 {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #cur {
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      mix-blend-mode: screen;
+      transition: width .15s, height .15s, background .2s;
+    }
+
+    #cur2 {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(6, 182, 212, 0.35);
+      z-index: 9998;
+      transition: width .3s var(--ease), height .3s var(--ease);
+    }
+
+    body.hl #cur {
+      width: 13px;
+      height: 13px;
+      background: var(--purple);
+    }
+
+    body.hl #cur2 {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    body.hc #cur2 {
+      width: 68px;
+      height: 68px;
+      border-color: var(--indigo);
+      background: rgba(99, 102, 243, 0.04);
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      animation: loaderFade .7s var(--ease) 2s forwards;
+    }
+
+    @keyframes loaderFade {
+      to { opacity: 0; pointer-events: none; }
+    }
+
+    .l-name {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      overflow: hidden;
+    }
+
+    .l-name span {
+      display: block;
+      transform: translateY(100%);
+      animation: slideUp .7s var(--ease) .3s forwards;
+    }
+
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+
+    .l-bar-bg {
+      width: 180px;
+      height: 1px;
+      background: var(--surface);
+    }
+
+    .l-bar {
+      height: 1px;
+      width: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--purple));
+      animation: barFill 1.5s var(--ease) .5s forwards;
+    }
+
+    @keyframes barFill {
+      to { width: 100%; }
+    }
+
+    .l-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      color: var(--text3);
+    }
+
+    #prog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--purple));
+      z-index: 600;
+      width: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      transition: padding .4s var(--ease);
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background .4s, backdrop-filter .4s, border-color .4s;
+    }
+
+    nav.sc::before {
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(28px);
+      border-color: var(--border2);
+    }
+
+    nav.sc {
+      padding: 1rem 3rem;
+    }
+
+    .nav-logo {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      z-index: 1;
+      letter-spacing: -.02em;
+    }
+
+    .nav-logo em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    #clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--text3);
+      border: 1px solid var(--border);
+      padding: .35rem .85rem;
+      border-radius: 100px;
+      z-index: 1;
+      letter-spacing: .06em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+      z-index: 1;
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .25s;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Image */
+    .hero-img-wrap {
+      position: absolute;
+      right: 3rem;
+      bottom: 0;
+      width: clamp(220px, 22vw, 340px);
+      z-index: 3;
+      opacity: 0;
+      animation: heroImgIn 1s var(--ease) 3.3s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes heroImgIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-img-frame {
+      position: relative;
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: var(--bg2);
+      box-shadow: 0 -20px 80px rgba(99, 102, 241, 0.12), 0 0 0 1px rgba(6, 182, 212, 0.08);
+    }
+
+    .hero-img-frame::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--purple));
+      z-index: 2;
+    }
+
+    .hero-img-frame::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, rgba(3, 7, 18, 0.6), transparent);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-img-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      filter: grayscale(10%) contrast(1.05);
+      transition: filter .4s, transform .6s var(--ease);
+    }
+
+    .hero-img-wrap:hover .hero-img-frame img {
+      filter: grayscale(0%) contrast(1.08);
+      transform: scale(1.03);
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      background: var(--bg2);
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .08em;
+    }
+
+    .hero-img-placeholder svg {
+      opacity: .3;
+    }
+
+    .hero-img-label {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      color: var(--text3);
+      letter-spacing: .07em;
+    }
+
+    .hero-img-label span {
+      color: var(--cyan);
+    }
+
+    .hero-avail {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--cyan);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) 2.2s forwards;
+    }
+
+    .avail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: ping 2s ease 3s infinite;
+    }
+
+    @keyframes ping {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); }
+    }
+
+    .hero-name {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.8rem, 11vw, 9.5rem);
+      line-height: .9;
+      letter-spacing: -.04em;
+      color: var(--text);
+      margin-bottom: .6rem;
+    }
+
+    .hero-name .row {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-name .inner {
+      display: block;
+      transform: translateY(110%);
+      animation: slideUp .8s var(--ease) 2.3s forwards;
+    }
+
+    .hero-name .row2 .inner {
+      animation-delay: 2.45s;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--indigo) 55%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: slideUp .8s var(--ease) 2.45s forwards, gradFlow 5s ease-in-out 3.2s infinite;
+    }
+
+    @keyframes gradFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-tagline {
+      font-family: 'Satoshi', sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--indigo);
+      margin-bottom: 1.75rem;
+      min-height: 2.4rem;
+      opacity: 0;
+      animation: fadeIn .5s ease 3s forwards;
+    }
+
+    .cursor-blink {
+      animation: blink .8s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-sub {
+      max-width: 580px;
+      font-size: 1rem;
+      color: var(--text2);
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) 3.1s forwards;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: .875rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) 3.25s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .85rem 2.25rem;
+      border-radius: 100px;
+      font-family: 'Satoshi', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      cursor: none;
+      text-decoration: none;
+      transition: transform .3s var(--spring), box-shadow .3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    .btn-p {
+      background: var(--cyan);
+      color: #030712;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.25);
+    }
+
+    .btn-p:hover {
+      box-shadow: 0 0 55px rgba(6, 182, 212, 0.45);
+    }
+
+    .btn-g {
+      border: 1px solid var(--border);
+      color: var(--text2);
+    }
+
+    .btn-g:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 3.5s forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: .4; }
+      50% { transform: scaleY(1.12); opacity: 1; }
+    }
+
+    .scroll-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      color: var(--text3);
+      letter-spacing: .12em;
+    }
+
+    .hero-stats {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: left;
+      opacity: 0;
+      animation: fadeIn .8s ease 3.4s forwards;
+    }
+
+    .hst-val {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--text) 30%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hst-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .56rem;
+      color: var(--text3);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: .15rem;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border2);
+      padding: 1rem 0;
+      background: var(--bg1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .mq-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: mq 25s linear infinite;
+    }
+
+    .mq-track:hover {
+      animation-play-state: paused;
+    }
+
+    .mq-item {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--text3);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .mq-item::after {
+      content: '◆';
+      color: var(--cyan);
+      font-size: .6rem;
+      vertical-align: middle;
+    }
+
+    @keyframes mq {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    .sw {
+      padding: 7rem 3rem;
+      max-width: 1320px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border2);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .div-fill {
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      width: 0;
+      transition: width 1.2s var(--ease);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .875rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .eb-n {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      color: var(--text3);
+      letter-spacing: .1em;
+    }
+
+    .eb-dash {
+      width: 18px;
+      height: 1px;
+      background: var(--text3);
+    }
+
+    .eb-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      color: var(--cyan);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .sec-title {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: .95;
+      letter-spacing: -.03em;
+      margin-bottom: 4rem;
+    }
+
+    .sec-title em {
+      font-style: italic;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text2);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 1.35rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .about-highlight {
+      display: flex;
+      gap: 1px;
+      margin-top: 2rem;
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+
+    .hl-item {
+      flex: 1;
+      padding: 1.25rem 1.1rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      transition: background .25s, border-color .25s;
+    }
+
+    .hl-item:hover {
+      background: var(--surface);
+      border-color: rgba(6, 182, 212, 0.2);
+    }
+
+    .hl-val {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.7rem;
+      line-height: 1;
+      color: var(--cyan);
+    }
+
+    .hl-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      color: var(--text3);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .about-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .acard {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 1.6rem 2rem;
+      border-radius: var(--r);
+      position: relative;
+      overflow: hidden;
+      transition: background .3s, transform .3s var(--spring), border-color .3s;
+    }
+
+    .acard::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--cyan), var(--indigo));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform .4s var(--ease);
+    }
+
+    .acard:hover {
+      background: rgba(30, 41, 59, 0.45);
+      border-color: rgba(6, 182, 212, 0.2);
+      transform: translateX(5px);
+    }
+
+    .acard:hover::before {
+      transform: scaleY(1);
+    }
+
+    .acard-badge {
+      float: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      padding: .15rem .55rem;
+      border-radius: 3px;
+      margin-left: .75rem;
+    }
+
+    .acard h4 {
+      font-family: 'Satoshi', sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--text);
+      margin-bottom: .3rem;
+    }
+
+    .acard p {
+      font-size: .8rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    .about-photo-card {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 2rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, background .3s;
+    }
+
+    .about-photo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 100% at 0% 50%, rgba(6, 182, 212, 0.05), transparent);
+      pointer-events: none;
+    }
+
+    .about-photo-card:hover {
+      border-color: rgba(6, 182, 212, 0.2);
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .about-photo-frame {
+      flex-shrink: 0;
+      width: 150px;
+      height: 165px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      background: var(--surface);
+    }
+
+    .about-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.12);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .about-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(10%) contrast(1.04);
+      transition: filter .4s, transform .5s var(--ease);
+    }
+
+    .about-photo-card:hover .about-photo-frame img {
+      filter: grayscale(0%) contrast(1.08);
+      transform: scale(1.04);
+    }
+
+    .about-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .06em;
+    }
+
+    .about-photo-placeholder svg {
+      opacity: .3;
+    }
+
+    .about-photo-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .about-photo-name {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--text);
+      letter-spacing: -.02em;
+      margin-bottom: .25rem;
+    }
+
+    .about-photo-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      color: var(--cyan);
+      letter-spacing: .06em;
+      margin-bottom: .75rem;
+    }
+
+    .about-photo-bio {
+      font-size: .86rem;
+      color: var(--text2);
+      line-height: 1.75;
+    }
+
+    /* EXPERIENCE */
+    .exp-card {
+      background: var(--bg2);
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, background .3s;
+      margin-bottom: 2rem;
+    }
+
+    .exp-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 0% 50%, rgba(99, 102, 241, 0.04), transparent);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(6, 182, 212, 0.2);
+      background: rgba(30, 41, 59, 0.4);
+    }
+
+    .exp-card:hover::after {
+      opacity: 1;
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-company {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+
+    .exp-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--cyan);
+      letter-spacing: .06em;
+      margin-top: .3rem;
+    }
+
+    .exp-dates {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--text3);
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .exp-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .exp-items li {
+      font-size: .9rem;
+      color: var(--text2);
+      line-height: 1.7;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .exp-items li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-size: .75rem;
+    }
+
+    /* PROJECTS */
+    #proj-wrap {
+      background: var(--bg1);
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pcard {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .3s, background .3s, transform .35s var(--spring), box-shadow .35s;
+      position: relative;
+    }
+
+    .pcard::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), rgba(6, 182, 212, 0.06), transparent 80%);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .pcard:hover::before {
+      opacity: 1;
+    }
+
+    .pcard:hover {
+      border-color: rgba(6, 182, 212, 0.22);
+      background: rgba(30, 41, 59, 0.45);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(6, 182, 212, 0.08);
+    }
+
+    .pcard-chrome {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .9rem 1.2rem;
+      border-bottom: 1px solid var(--border2);
+      background: rgba(15, 23, 42, 0.8);
+      z-index: 2;
+    }
+
+    .chrome-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .cd-r { background: #FF5F57; }
+    .cd-y { background: #FFBD2E; }
+    .cd-g { background: #28C840; }
+
+    .pcard-chrome-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      color: var(--text3);
+      margin-left: auto;
+      letter-spacing: .06em;
+    }
+
+    .pcard-body {
+      padding: 1.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+    }
+
+    .pcard-n {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      color: var(--text3);
+      letter-spacing: .1em;
+      margin-bottom: .85rem;
+    }
+
+    .pcard h3 {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: .75rem;
+    }
+
+    .pcard p {
+      font-size: .855rem;
+      color: var(--text2);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .pcard-footer {
+      padding: 1.25rem 1.75rem 1.75rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 2;
+    }
+
+    .pcard-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .ptag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      padding: .22rem .7rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--text3);
+      transition: border-color .2s, color .2s;
+    }
+
+    .pcard:hover .ptag {
+      border-color: rgba(6, 182, 212, 0.2);
+      color: var(--text2);
+    }
+
+    .pcard-links {
+      display: flex;
+      gap: .6rem;
+      flex-shrink: 0;
+    }
+
+    .plink {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: .06em;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s, color .2s;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .plink:hover {
+      border-color: var(--cyan);
+    }
+
+    .plink.demo {
+      color: var(--purple);
+    }
+
+    .plink.demo:hover {
+      border-color: var(--purple);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .skills-left p {
+      color: var(--text2);
+      font-size: .97rem;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      margin-top: 2rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 36px;
+      gap: .75rem;
+      align-items: center;
+    }
+
+    .bar-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .66rem;
+      color: var(--text2);
+      letter-spacing: .04em;
+    }
+
+    .bar-track {
+      height: 4px;
+      background: var(--bg2);
+      border-radius: 100px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo));
+      width: 0;
+      transition: width 1.3s var(--ease);
+    }
+
+    .bar-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      color: var(--text3);
+      text-align: right;
+    }
+
+    .skill-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sg-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      color: var(--text3);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .85rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .sg-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .spills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .sp {
+      font-size: .82rem;
+      padding: .4rem 1.05rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      transition: border-color .2s, color .2s, background .2s, transform .2s var(--spring);
+      cursor: default;
+    }
+
+    .sp:hover {
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    .sp.a {
+      border-color: rgba(6, 182, 212, 0.3);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.06);
+    }
+
+    .sp.a:hover {
+      background: rgba(6, 182, 212, 0.12);
+    }
+
+    .sp.l {
+      border-color: rgba(99, 102, 241, 0.3);
+      color: var(--indigo);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .sp.l:hover {
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .sp.m {
+      border-color: rgba(168, 85, 247, 0.3);
+      color: var(--purple);
+      background: rgba(168, 85, 247, 0.05);
+    }
+
+    .sp.m:hover {
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    /* ACHIEVEMENTS */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .ach-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.75rem 2rem;
+      transition: background .3s, border-color .3s, transform .3s var(--spring);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ach-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+
+    .ach-card:hover {
+      background: rgba(30, 41, 59, 0.45);
+      border-color: rgba(6, 182, 212, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .ach-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .ach-icon {
+      font-size: 1.5rem;
+      margin-bottom: .75rem;
+    }
+
+    .ach-card h4 {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: .4rem;
+    }
+
+    .ach-card p {
+      font-size: .82rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    .cert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 2.5rem;
+    }
+
+    .cert {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: .5rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      color: var(--text2);
+      transition: border-color .25s, color .25s, background .25s;
+    }
+
+    .cert:hover {
+      border-color: rgba(6, 182, 212, 0.3);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .cert-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    #contact-wrap {
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 65% at 50% 105%, rgba(6, 182, 212, 0.07), transparent);
+    }
+
+    .ci {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 9rem 3rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--text3);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .contact-title {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: .92;
+      letter-spacing: -.04em;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-title .grad {
+      display: block;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: gradFlow 5s ease-in-out infinite;
+    }
+
+    .contact-sub {
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      margin-bottom: 2.75rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -.02em;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .contact-email::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s var(--ease);
+    }
+
+    .contact-email:hover {
+      color: var(--cyan);
+    }
+
+    .contact-email:hover::after {
+      transform: scaleX(1);
+    }
+
+    .clinks {
+      display: flex;
+      gap: .75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .clink {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 2rem;
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--text3);
+      text-decoration: none;
+      transition: border-color .25s, color .25s, background .25s, transform .3s var(--spring);
+    }
+
+    .clink:hover {
+      border-color: rgba(6, 182, 212, 0.35);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.06);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer p, footer span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .66rem;
+      color: var(--text3);
+    }
+
+    footer span {
+      font-style: italic;
+    }
+
+    /* SCROLL REVEAL */
+    .rev {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .85s var(--ease), transform .85s var(--ease);
+    }
+
+    .rev-l {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity .85s var(--ease), transform .85s var(--ease);
+    }
+
+    .rev-s {
+      opacity: 0;
+      transform: scale(.95);
+      transition: opacity .85s var(--ease), transform .85s var(--ease);
+    }
+
+    .rev.on, .rev-l.on, .rev-s.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    .stag > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .stag.on > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+    .stag.on > *:nth-child(2) { opacity: 1; transform: none; transition-delay: .08s; }
+    .stag.on > *:nth-child(3) { opacity: 1; transform: none; transition-delay: .16s; }
+    .stag.on > *:nth-child(4) { opacity: 1; transform: none; transition-delay: .24s; }
+    .stag.on > *:nth-child(5) { opacity: 1; transform: none; transition-delay: .32s; }
+    .stag.on > *:nth-child(6) { opacity: 1; transform: none; transition-delay: .4s; }
+
+    .card-wipe {
+      position: absolute;
+      inset: 0;
+      background: var(--bg2);
+      z-index: 4;
+      transform-origin: bottom;
+      transition: transform .75s var(--ease);
+    }
+
+    .pcard.on .card-wipe, .ach-card.on .card-wipe {
+      transform: scaleY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface2);
+      border-radius: 100px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 1100px) {
+      .proj-grid { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .sw { padding: 5rem 1.5rem; }
+      #hero { padding: 6rem 1.5rem 4rem; }
+      .hero-img-wrap { display: none; }
+      .hero-stats, #clock { display: none; }
+      .about-grid, .skills-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .proj-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: .5rem; text-align: center; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="l-name"><span>Harsh Bhardwaj</span></div>
+    <div class="l-bar-bg"><div class="l-bar"></div></div>
+    <div class="l-pct" id="lpct">0%</div>
+  </div>
+
+  <div id="prog"></div>
+  <canvas id="bgc" aria-hidden="true"></canvas>
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur2" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo" id="logo-link">HB<em>.</em></a>
+    <span id="clock" aria-label="Local Time">--:--:-- IST</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-avail">
+      <div class="avail-dot" aria-hidden="true"></div>
+      Available for internships &amp; job opportunities
+    </div>
+
+    <h1 class="hero-name">
+      <span class="row row1"><span class="inner">Harsh</span></span>
+      <span class="row row2"><span class="inner">Bhardwaj</span></span>
+    </h1>
+
+    <div class="hero-tagline" id="tagline"><span id="tw"></span><span class="cursor-blink" aria-hidden="true">|</span></div>
+
+    <p class="hero-sub">B.Tech Computer Science &amp; Engineering @ SRM IST · CGPA 9.02 · SAP Certified Back-End Developer (ABAP Cloud) building enterprise-grade backend systems and machine learning pipelines.</p>
+
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-p">View work ↓</a>
+      <a href="https://github.com/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="btn btn-g">GitHub ↗</a>
+      <a href="https://linkedin.com/in/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="btn btn-g">LinkedIn ↗</a>
+      <a href="#contact" class="btn btn-g">Contact</a>
+    </div>
+
+    <!-- Side stats (left) -->
+    <div class="hero-stats">
+      <div><div class="hst-val">9.02</div><div class="hst-key">CGPA / 10</div></div>
+      <div><div class="hst-val">2+</div><div class="hst-key">Internships</div></div>
+      <div><div class="hst-val">2027</div><div class="hst-key">Graduation</div></div>
+    </div>
+
+    <!-- Hero Profile Photo Frame (right side) -->
+    <div class="hero-img-wrap">
+      <div class="hero-img-frame">
+        <img
+          src="portfolio.jpeg"
+          alt="Harsh Bhardwaj"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <div class="hero-img-placeholder" style="display:none;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>portfolio.jpeg</span>
+        </div>
+      </div>
+      <div class="hero-img-label">
+        <div class="avail-dot" style="margin-top: 2px;"></div>
+        Loc: <span>Chennai, IN</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-lbl">scroll</div>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="mq-track" id="mq">
+      <span class="mq-item">MERN Stack Development</span>
+      <span class="mq-item">SAP ABAP Cloud Extensions</span>
+      <span class="mq-item">XGBoost &amp; Random Forest ML</span>
+      <span class="mq-item">Symfony &amp; PHP backends</span>
+      <span class="mq-item">C++ / Qt Simulation</span>
+      <span class="mq-item">PostgreSQL &amp; Relational Databases</span>
+      <span class="mq-item">Next.js &amp; Frontend Architectures</span>
+      <span class="mq-item">AWS Cloud Foundations</span>
+      <span class="mq-item">MERN Stack Development</span>
+      <span class="mq-item">SAP ABAP Cloud Extensions</span>
+      <span class="mq-item">XGBoost &amp; Random Forest ML</span>
+      <span class="mq-item">Symfony &amp; PHP backends</span>
+      <span class="mq-item">C++ / Qt Simulation</span>
+      <span class="mq-item">PostgreSQL &amp; Relational Databases</span>
+      <span class="mq-item">Next.js &amp; Frontend Architectures</span>
+      <span class="mq-item">AWS Cloud Foundations</span>
+    </div>
+  </div>
+
+  <div class="divider"><div class="div-fill" id="d1"></div></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sw">
+      <div class="eyebrow rev"><span class="eb-n">01</span><div class="eb-dash"></div><span class="eb-txt">About</span></div>
+      <h2 class="sec-title rev">Who I <em>am</em></h2>
+
+      <!-- Photo + bio card -->
+      <div class="about-photo-card rev">
+        <div class="about-photo-frame">
+          <img
+            src="portfolio.jpeg"
+            alt="Harsh Bhardwaj"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="about-photo-placeholder" style="display:none;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>portfolio.jpeg</span>
+          </div>
+        </div>
+        <div class="about-photo-text">
+          <div class="about-photo-name">Harsh Bhardwaj</div>
+          <div class="about-photo-role">B.Tech CSE · SRM IST · SAP Certified</div>
+          <p class="about-photo-bio">
+            Hello! I'm Harsh, a Computer Science Engineering student at SRM University with a core focus on full-stack web architectures, enterprise backend technologies, and machine learning pipelines. I thrive on translating complex logic into scalable, user-centric systems.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-column grid -->
+      <div class="about-grid">
+        <div class="rev-l">
+          <div class="about-text">
+            <p>I'm <strong>Harsh Bhardwaj</strong>, a third-year Computer Science Engineering student at <strong>SRM Institute of Science &amp; Technology</strong> (CGPA 9.02/10), specializing in systems engineering and predictive intelligence.</p>
+            <p>My technical expertise ranges from developing <strong>robust full-stack applications</strong> (Symfony, Next.js, MERN) to deploying <strong>intelligent machine learning classifiers</strong> and writing clean <strong>SAP ABAP Cloud backend code</strong> on the Business Technology Platform (BTP).</p>
+            <p>I build with clean code architectures, optimize database schemas, and am committed to shipping highly responsive solutions that drive real results.</p>
+          </div>
+          <div class="about-highlight stag">
+            <div class="hl-item"><div class="hl-val">9.02</div><div class="hl-key">CGPA / 10</div></div>
+            <div class="hl-item"><div class="hl-val">2+</div><div class="hl-key">Internships</div></div>
+            <div class="hl-item"><div class="hl-val">4+</div><div class="hl-key">Key Projects</div></div>
+          </div>
+        </div>
+        <div class="about-cards stag">
+          <div class="acard">
+            <span class="acard-badge">2023 – 2027</span>
+            <h4>SRM Institute of Science &amp; Technology</h4>
+            <p>B.Tech · Computer Science Engineering · Kattankulathur, Tamil Nadu</p>
+          </div>
+          <div class="acard">
+            <span class="acard-badge">2021 – 2023</span>
+            <h4>Bal Bharti Public School</h4>
+            <p>Class XII (CBSE) · Noida, UP · Score: 81.6% (X: 90.8%)</p>
+          </div>
+          <div class="acard">
+            <span class="acard-badge">Specialization</span>
+            <h4>Backend &amp; ML Pipelines</h4>
+            <p>Enterprise SaaS, REST API microservices, cloud deployments, and predictive modeling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="div-fill" id="d2"></div></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:var(--bg1);border-bottom:1px solid var(--border2);position:relative;z-index:2;">
+    <div class="sw">
+      <div class="eyebrow rev"><span class="eb-n">02</span><div class="eb-dash"></div><span class="eb-txt">Experience</span></div>
+      <h2 class="sec-title rev">Where I've <em>worked</em></h2>
+
+      <div class="exp-card rev-s">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Bharat Electronics Limited</div>
+            <div class="exp-role">Frontend Developer Intern · Ghaziabad, India</div>
+          </div>
+          <div class="exp-dates">Jun 2025 – Jul 2025</div>
+        </div>
+        <ul class="exp-items">
+          <li>Developed a radar and antenna simulation module in C++/Qt with real-time signal sweep algorithms and custom widget classes.</li>
+          <li>Optimized GUI rendering layers and signal mapping pipelines, reducing system simulation and testing cycles by 25%.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card rev-s">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Zidio Development</div>
+            <div class="exp-role">Web Development Intern · Remote</div>
+          </div>
+          <div class="exp-dates">Aug 2025 – Nov 2025</div>
+        </div>
+        <ul class="exp-items">
+          <li>Built and scaled a MERN stack collaborative content management platform with role-based access control and REST API integrations.</li>
+          <li>Implemented database optimizations and API routes, supporting 200+ concurrent users and cutting article publishing times by 70%.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="div-fill" id="d3"></div></div>
+
+  <!-- PROJECTS -->
+  <div id="proj-wrap">
+    <div class="sw" style="padding-bottom:0;">
+      <div class="eyebrow rev"><span class="eb-n">03</span><div class="eb-dash"></div><span class="eb-txt">Selected Work</span></div>
+      <h2 class="sec-title rev">Things I've <em>built</em></h2>
+    </div>
+    <div class="sw" id="projects" style="padding-top:0;">
+      <div class="proj-grid">
+
+        <!-- Aures -->
+        <div class="pcard rev-s">
+          <div class="card-wipe"></div>
+          <div class="pcard-chrome">
+            <div class="chrome-dot cd-r"></div>
+            <div class="chrome-dot cd-y"></div>
+            <div class="chrome-dot cd-g"></div>
+            <span class="pcard-chrome-lbl">aures.dev</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-n">001 — 2025 · Featured</div>
+            <h3>Aures SaaS Platform</h3>
+            <p>Architected and deployed a live SaaS platform enabling professionals to consolidate multiple resumes into a single auto-updating public profile. Built with Next.js, Symfony, PostgreSQL, and Microsoft Azure, reducing profile update times by 90% via centralized state synchronization.</p>
+          </div>
+          <div class="pcard-footer">
+            <div class="pcard-tags">
+              <span class="ptag">Next.js</span><span class="ptag">Symfony</span>
+              <span class="ptag">PostgreSQL</span><span class="ptag">Azure</span><span class="ptag">Supabase</span>
+            </div>
+            <div class="pcard-links">
+              <a href="https://aures.dev/" target="_blank" rel="noopener noreferrer" class="plink demo">Live ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- GenePredict -->
+        <div class="pcard rev-s">
+          <div class="card-wipe"></div>
+          <div class="pcard-chrome">
+            <div class="chrome-dot cd-r"></div>
+            <div class="chrome-dot cd-y"></div>
+            <div class="chrome-dot cd-g"></div>
+            <span class="pcard-chrome-lbl">genepredict.py</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-n">002 — 2025 · ML Classifier</div>
+            <h3>GenePredict Alzheimer's System</h3>
+            <p>Engineered an Alzheimer's risk classification pipeline utilizing Random Forest and XGBoost to achieve 90% classification accuracy. Served via a lightweight Python Flask REST API designed to handle 5,000+ patient records per hour with sub-200ms model inference response time.</p>
+          </div>
+          <div class="pcard-footer">
+            <div class="pcard-tags">
+              <span class="ptag">Python</span><span class="ptag">Scikit-Learn</span>
+              <span class="ptag">XGBoost</span><span class="ptag">Flask</span><span class="ptag">Pandas</span>
+            </div>
+            <div class="pcard-links">
+              <a href="https://github.com/Harsh12bhardwaj/GenePredict" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urbanscale -->
+        <div class="pcard rev-s">
+          <div class="card-wipe"></div>
+          <div class="pcard-chrome">
+            <div class="chrome-dot cd-r"></div>
+            <div class="chrome-dot cd-y"></div>
+            <div class="chrome-dot cd-g"></div>
+            <span class="pcard-chrome-lbl">urbanscale.js</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-n">003 — 2024 · SIH Hackathon</div>
+            <h3>UrbanScale Engine</h3>
+            <p>Designed and built a MERN-stack amenity recommendation engine for the Smart India Hackathon. The platform scores regional parameters against user-defined facility configurations, providing immediate accessibility metrics that cut local planning decision times by 70%.</p>
+          </div>
+          <div class="pcard-footer">
+            <div class="pcard-tags">
+              <span class="ptag">React.js</span><span class="ptag">Node.js</span>
+              <span class="ptag">Express</span><span class="ptag">MongoDB</span>
+            </div>
+            <div class="pcard-links">
+              <a href="https://github.com/Harsh12bhardwaj/Urbanscale" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blogging Platform -->
+        <div class="pcard rev-s">
+          <div class="card-wipe"></div>
+          <div class="pcard-chrome">
+            <div class="chrome-dot cd-r"></div>
+            <div class="chrome-dot cd-y"></div>
+            <div class="chrome-dot cd-g"></div>
+            <span class="pcard-chrome-lbl">blogging-platform.js</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-n">004 — 2025 · Content Hub</div>
+            <h3>Blogging &amp; CMS Platform</h3>
+            <p>Developed a production blogging framework powered by Node.js, Express, MongoDB, and React. Engineered high-efficiency content retrieval queries, implemented caching layers, and achieved a 60% reduction in page load latency for over 200 concurrent authors.</p>
+          </div>
+          <div class="pcard-footer">
+            <div class="pcard-tags">
+              <span class="ptag">React</span><span class="ptag">Node.js</span>
+              <span class="ptag">Express</span><span class="ptag">MongoDB</span><span class="ptag">MySQL</span>
+            </div>
+            <div class="pcard-links">
+              <a href="https://github.com/Harsh12bhardwaj/Blogging-Platform" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div style="height:4rem;"></div>
+  </div>
+
+  <div class="divider"><div class="div-fill" id="d4"></div></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sw">
+      <div class="eyebrow rev"><span class="eb-n">04</span><div class="eb-dash"></div><span class="eb-txt">Skills</span></div>
+      <h2 class="sec-title rev">What I <em>know</em></h2>
+      
+      <div class="skills-grid">
+        <div class="rev-l">
+          <div class="skills-left">
+            <p>A broad foundation in systems development, object-oriented paradigms, database modeling, and machine learning architectures.</p>
+            <p>I choose tools based on efficiency and architecture. Certified in enterprise ABAP and cloud fundamentals, ready to integrate into Agile SDE teams.</p>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-lbl">Java</span>
+              <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+              <span class="bar-pct">85%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">Python</span>
+              <div class="bar-track"><div class="bar-fill" data-w="82"></div></div>
+              <span class="bar-pct">82%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">C++</span>
+              <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+              <span class="bar-pct">80%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">JavaScript</span>
+              <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+              <span class="bar-pct">85%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">SQL / DBMS</span>
+              <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
+              <span class="bar-pct">78%</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill-groups stag">
+          <div>
+            <div class="sg-label">Languages</div>
+            <div class="spills">
+              <span class="sp a">C++</span><span class="sp a">Python</span>
+              <span class="sp a">Java</span><span class="sp">C</span><span class="sp">JavaScript</span><span class="sp">SQL</span>
+            </div>
+          </div>
+          <div>
+            <div class="sg-label">Frontend &amp; Frameworks</div>
+            <div class="spills">
+              <span class="sp l">React.js</span><span class="sp l">Next.js</span>
+              <span class="sp">Tailwind CSS</span><span class="sp">CSS</span><span class="sp">HTML</span><span class="sp">Bootstrap</span>
+            </div>
+          </div>
+          <div>
+            <div class="sg-label">Backend &amp; Databases</div>
+            <div class="spills">
+              <span class="sp m">Node.js</span><span class="sp m">Express</span><span class="sp m">PHP</span><span class="sp m">Symfony</span>
+              <span class="sp">PostgreSQL</span><span class="sp">MySQL</span><span class="sp">Supabase</span><span class="sp">MongoDB</span>
+            </div>
+          </div>
+          <div>
+            <div class="sg-label">Tools &amp; Architectures</div>
+            <div class="spills">
+              <span class="sp">Docker</span><span class="sp">Git</span>
+              <span class="sp">GitHub</span><span class="sp">REST API</span><span class="sp">Postman</span><span class="sp">Azure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="div-fill" id="d5"></div></div>
+
+  <!-- ACHIEVEMENTS & CERTIFICATIONS -->
+  <section id="achievements" style="background:var(--bg1);border-bottom:1px solid var(--border2);position:relative;z-index:2;">
+    <div class="sw">
+      <div class="eyebrow rev"><span class="eb-n">05</span><div class="eb-dash"></div><span class="eb-txt">Achievements</span></div>
+      <h2 class="sec-title rev">What I've <em>earned</em></h2>
+
+      <div class="ach-grid stag">
+        <div class="ach-card">
+          <div class="card-wipe"></div>
+          <div class="ach-icon">🛡️</div>
+          <h4>SAP Certified Back-End Developer</h4>
+          <p>Validated professional ABAP Cloud Developer (C_ABAPD_2601) for building custom cloud extensions on SAP BTP.</p>
+        </div>
+        <div class="ach-card">
+          <div class="card-wipe"></div>
+          <div class="ach-icon">☁️</div>
+          <h4>AWS Academy Cloud Foundations</h4>
+          <p>Completed AWS academy foundational training in cloud concepts, computing architectures, IAM, and infrastructure services.</p>
+        </div>
+        <div class="ach-card">
+          <div class="card-wipe"></div>
+          <div class="ach-icon">📜</div>
+          <h4>Elite NPTEL Certifications</h4>
+          <p>Completed NPTEL certification coursework in Java Programming, Database Management Systems, and Machine Learning.</p>
+        </div>
+        <div class="ach-card">
+          <div class="card-wipe"></div>
+          <div class="ach-icon">👥</div>
+          <h4>PR Head - AMIEE Student Chapter</h4>
+          <p>Coordinated external relations, public communication, and event outreach campaigns for a chapter of 500+ members at SRM IST.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:4rem;">
+        <div class="eyebrow rev" style="margin-bottom:1.5rem;"><span class="eb-n"></span><div class="eb-dash"></div><span class="eb-txt">Certifications</span></div>
+        <div class="cert-strip stag">
+          <div class="cert"><div class="cert-dot"></div>SAP Certified ABAP Cloud Back-End Developer</div>
+          <div class="cert"><div class="cert-dot"></div>AWS Academy Cloud Foundations Graduate</div>
+          <div class="cert"><div class="cert-dot"></div>Programming in Java — NPTEL (IIT Kharagpur)</div>
+          <div class="cert"><div class="cert-dot"></div>Introduction to Machine Learning — NPTEL (IIT Madras)</div>
+          <div class="cert"><div class="cert-dot"></div>Introduction to Database Systems — NPTEL (IIT Madras)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="div-fill" id="d6"></div></div>
+
+  <!-- CONTACT -->
+  <div id="contact-wrap">
+    <div class="contact-bg"></div>
+    <div class="ci" id="contact">
+      <div class="contact-label rev">06 — Get in touch</div>
+      <h2 class="contact-title rev">
+        Let's build<br>
+        <span class="grad">something real.</span>
+      </h2>
+      <p class="contact-sub rev">Always open to discussions about software engineering and machine learning roles.</p>
+      
+      <div class="rev">
+        <a href="mailto:hbhardwaj283@gmail.com" class="contact-email">hbhardwaj283@gmail.com</a>
+      </div>
+      
+      <br><br>
+      <div class="clinks rev stag">
+        <a href="https://github.com/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="clink">GitHub ↗</a>
+        <a href="https://linkedin.com/in/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="clink">LinkedIn ↗</a>
+        <a href="https://leetcode.com/u/harsh12bhardwaj/" target="_blank" rel="noopener noreferrer" class="clink">LeetCode ↗</a>
+        <a href="mailto:hbhardwaj283@gmail.com" class="clink">Email ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <footer>
+    <p>© 2026 Harsh Bhardwaj · Chennai / Noida, India</p>
+    <span>Designed &amp; engineered for performance</span>
+  </footer>
+
+  <script>
+    /* LOADER COUNTER */
+    (() => {
+      let n = 0;
+      const el = document.getElementById('lpct');
+      const iv = setInterval(() => {
+        n = Math.min(n + Math.floor(Math.random() * 10 + 5), 100);
+        el.textContent = n + '%';
+        if (n >= 100) clearInterval(iv);
+      }, 55);
+    })();
+
+    /* LIVE CLOCK */
+    (() => {
+      const el = document.getElementById('clock');
+      if (!el) return;
+      function tick() {
+        const d = new Date();
+        const h = String(d.getHours()).padStart(2, '0');
+        const m = String(d.getMinutes()).padStart(2, '0');
+        const s = String(d.getSeconds()).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s} IST`;
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    /* CANVAS BG */
+    const canvas = document.getElementById('bgc');
+    const ctx = canvas.getContext('2d');
+    let W, H, mx = -999, my = -999;
+    
+    function rsz() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    rsz();
+    window.addEventListener('resize', rsz);
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+
+    function rgba(hex, a) {
+      const r = parseInt(hex.slice(1, 3), 16),
+            g = parseInt(hex.slice(3, 5), 16),
+            b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    const blobs = [
+      { bx: 0.7, by: 0.18, r: 580, col: '#6366f1', t: Math.random() * 100, s: 0.28 }, /* indigo */
+      { bx: 0.12, by: 0.62, r: 460, col: '#06b6d4', t: Math.random() * 100, s: 0.22 }, /* cyan */
+      { bx: 0.5, by: 0.88, r: 380, col: '#a855f7', t: Math.random() * 100, s: 0.18 }, /* purple */
+      { bx: 0.9, by: 0.72, r: 300, col: '#6366f1', t: Math.random() * 100, s: 0.32 },
+    ];
+
+    class Dot {
+      constructor() { this.reset(true); }
+      reset(i) {
+        this.x = Math.random() * W;
+        this.y = i ? Math.random() * H : -4;
+        this.vx = (Math.random() - 0.5) * 0.28;
+        this.vy = Math.random() * 0.22 + 0.08;
+        this.r = Math.random() * 1.4 + 0.3;
+        this.col = ['#6366f1', '#06b6d4', '#a855f7'][Math.floor(Math.random() * 3)];
+        this.a = Math.random() * 0.18 + 0.12;
+        this.life = 0;
+        this.max = Math.random() * 380 + 200;
+      }
+      tick() {
+        const dx = mx - this.x, dy = my - this.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 190) {
+          this.vx += (dx / d) * 0.013;
+          this.vy += (dy / d) * 0.013;
+        }
+        this.vx *= 0.982;
+        this.vy *= 0.982;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life++;
+        if (this.life > this.max || this.y > H + 10) this.reset(false);
+      }
+      draw() {
+        const f = Math.min(this.life / 50, 1) * Math.min((this.max - this.life) / 50, 1);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(this.col, this.a * f);
+        ctx.fill();
+      }
+    }
+    const dots = Array.from({ length: 110 }, () => new Dot());
+
+    class Shoot {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H * 0.4;
+        this.len = Math.random() * 130 + 60;
+        this.spd = Math.random() * 5 + 3;
+        this.ang = Math.PI / 4 + (Math.random() - 0.5) * 0.6;
+        this.a = 0;
+        this.alive = false;
+        this.t = 0;
+        this.delay = Math.random() * 650;
+      }
+      tick() {
+        this.t++;
+        if (this.t < this.delay) return;
+        if (!this.alive) {
+          this.alive = true;
+          this.t = 0;
+        }
+        this.x += Math.cos(this.ang) * this.spd;
+        this.y += Math.sin(this.ang) * this.spd;
+        this.a = Math.sin(Math.min(this.t / 10, 1) * Math.PI);
+        if (this.a < .01 && this.t > 10) this.reset();
+      }
+      draw() {
+        if (!this.alive) return;
+        const ex = this.x - Math.cos(this.ang) * this.len,
+              ey = this.y - Math.sin(this.ang) * this.len;
+        const g = ctx.createLinearGradient(ex, ey, this.x, this.y);
+        g.addColorStop(0, 'transparent');
+        g.addColorStop(1, rgba('#06b6d4', this.a * 0.5));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(this.x, this.y);
+        ctx.stroke();
+      }
+    }
+    const shoots = Array.from({ length: 5 }, () => new Shoot());
+
+    function drawConns() {
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x,
+                dy = dots[i].y - dots[j].y,
+                d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 100) {
+            ctx.strokeStyle = rgba('#6366f1', (1 - d / 100) * 0.05);
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    (function render() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      blobs.forEach(b => {
+        b.t += b.s;
+        const bx = b.bx * W + Math.sin(b.t * 0.007) * 200,
+              by = b.by * H + Math.cos(b.t * 0.005) * 150;
+        const g = ctx.createRadialGradient(bx, by, 0, bx, by, b.r);
+        g.addColorStop(0, rgba(b.col, 0.08));
+        g.addColorStop(0.5, rgba(b.col, 0.025));
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(bx, by, b.r, b.r * 0.58, b.t * 0.002, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+      
+      shoots.forEach(s => { s.tick(); s.draw(); });
+      drawConns();
+      dots.forEach(d => { d.tick(); d.draw(); });
+      requestAnimationFrame(render);
+    })();
+
+    /* CURSOR */
+    const cur = document.getElementById('cur'),
+          cur2 = document.getElementById('cur2');
+    let cx = 0, cy = 0, rx = 0, ry = 0;
+    
+    document.addEventListener('mousemove', e => {
+      cx = e.clientX;
+      cy = e.clientY;
+    });
+
+    (function tc() {
+      cur.style.left = cx + 'px';
+      cur.style.top = cy + 'px';
+      rx += (cx - rx) * 0.1;
+      ry += (cy - ry) * 0.1;
+      cur2.style.left = rx + 'px';
+      cur2.style.top = ry + 'px';
+      requestAnimationFrame(tc);
+    })();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hl'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hl'));
+    });
+
+    document.querySelectorAll('.pcard, .ach-card').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hc'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hc'));
+    });
+
+    /* TYPEWRITER */
+    (() => {
+      const phrases = [
+        'I build enterprise backends.',
+        'I design full-stack SaaS.',
+        'I train machine learning models.',
+        'I solve complex engineering problems.'
+      ];
+      const el = document.getElementById('tw');
+      let pi = 0, ci = 0, del = false;
+      
+      function type() {
+        const phrase = phrases[pi];
+        if (!del) {
+          el.textContent = phrase.slice(0, ++ci);
+          if (ci === phrase.length) {
+            del = true;
+            setTimeout(type, 1800);
+            return;
+          }
+        } else {
+          el.textContent = phrase.slice(0, --ci);
+          if (ci === 0) {
+            del = false;
+            pi = (pi + 1) % phrases.length;
+            setTimeout(type, 400);
+            return;
+          }
+        }
+        setTimeout(type, del ? 45 : 80);
+      }
+      setTimeout(type, 3200);
+    })();
+
+    /* SCROLL REVEAL */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const sibs = [...e.target.parentElement.querySelectorAll('.rev, .rev-l, .rev-s')];
+          const idx = sibs.indexOf(e.target);
+          setTimeout(() => e.target.classList.add('on'), idx * 90);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.rev, .rev-l, .rev-s').forEach(el => obs.observe(el));
+
+    const obs2 = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('on');
+          obs2.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.stag').forEach(el => obs2.observe(el));
+
+    /* Card wipe */
+    const obs3 = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('on'), 120);
+          obs3.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.pcard, .ach-card').forEach(el => obs3.observe(el));
+
+    /* Skill bars */
+    const obs4 = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+          obs4.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    const bg = document.querySelector('.bars');
+    if (bg) obs4.observe(bg);
+
+    /* Divider fills */
+    document.querySelectorAll('.div-fill').forEach(el => {
+      const d = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.width = '100%';
+            d.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      d.observe(el.parentElement);
+    });
+
+    /* NAV & PROGRESS */
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      const progEl = document.getElementById('prog');
+      if (progEl) progEl.style.width = pct + '%';
+      
+      const navEl = document.getElementById('nav');
+      if (navEl) navEl.classList.toggle('sc', window.scrollY > 50);
+    });
+
+    /* PROJECT CARD GLOW */
+    document.querySelectorAll('.pcard').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+
+    /* HERO PARALLAX */
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      const n = document.querySelector('.hero-name');
+      if (n && sy < window.innerHeight) {
+        n.style.transform = `translateY(${sy * 0.1}px)`;
+        n.style.opacity = 1 - sy / 550;
+      }
+    });
+
+    /* MAGNETIC HERO LETTERS */
+    document.querySelectorAll('.hero-name .inner').forEach(el => {
+      document.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const ecx = r.left + r.width / 2,
+              ecy = r.top + r.height / 2;
+        const dx = e.clientX - ecx,
+              dy = e.clientY - ecy,
+              d = Math.sqrt(dx * dx + dy * dy);
+        
+        el.style.transition = 'transform .55s cubic-bezier(0.16, 1, 0.3, 1)';
+        el.style.transform = d < 260 
+          ? `translate(${dx / d * (1 - d / 260) * 9}px, ${dy / d * (1 - d / 260) * 9}px)` 
+          : 'translate(0, 0)';
+      });
+    });
+  </script>
+</body>
+</html>
