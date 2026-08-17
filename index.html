@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Harsh Bhardwaj — SDE &amp; Machine Learning Engineer</title>
-  <meta name="description" content="Professional portfolio of Harsh Bhardwaj, a B.Tech Computer Science student at SRM IST specializing in software engineering, backend architectures, and machine learning."/>
+  <title>Harsh Bhardwaj | Full-Stack Developer &amp; Data Analytics Enthusiast</title>
+  <meta name="description" content="Harsh Bhardwaj is a Computer Science Engineering student at SRMIST building full-stack applications, SaaS products, data analytics dashboards and machine-learning systems."/>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,9 +195,9 @@
       box-shadow: 0 0 8px var(--accent);
     }
     .hero-title {
-      font-size: 3.2rem;
+      font-size: 2.5rem;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.25;
       letter-spacing: -0.03em;
     }
     .hero-title span {
@@ -207,8 +207,10 @@
     }
     .hero-subtitle {
       font-family: var(--font-mono);
-      font-size: 1.1rem;
+      font-size: 1rem;
       color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
     .hero-paragraph {
       font-size: 1.05rem;
@@ -217,6 +219,7 @@
     }
     .hero-buttons {
       display: flex;
+      flex-wrap: wrap;
       gap: 1rem;
       margin-top: 0.5rem;
     }
@@ -227,6 +230,9 @@
       font-size: 0.9rem;
       font-weight: 500;
       transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
     .btn-primary {
       background-color: var(--accent);
@@ -245,6 +251,11 @@
     .btn-secondary:hover {
       border-color: var(--text-muted);
       background-color: rgba(255,255,255,0.02);
+    }
+    .btn-disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: var(--border);
     }
 
     /* Hero Profile Photo Frame */
@@ -313,7 +324,7 @@
     /* ABOUT SECTION & EDUCATION */
     .about-content {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 4rem;
     }
     .about-bio {
@@ -435,12 +446,61 @@
       color: var(--accent);
       font-size: 0.75rem;
     }
+    .exp-techs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
 
-    /* PROJECTS GRID */
+    /* PROJECTS LAYOUT & FILTERING */
+    .filter-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+    .filter-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+    .filter-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #030712;
+      font-weight: 700;
+    }
+
+    .project-tier-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: block;
+      border-left: 2px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
+      margin-bottom: 3.5rem;
     }
     .p-card {
       background-color: rgba(255, 255, 255, 0.015);
@@ -450,7 +510,7 @@
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
-      transition: transform 0.25s var(--ease), border-color 0.25s;
+      transition: transform 0.25s var(--ease), border-color 0.25s, opacity 0.25s, scale 0.25s;
     }
     .p-card:hover {
       transform: translateY(-4px);
@@ -472,6 +532,14 @@
       font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.6;
+    }
+    .p-impact {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid var(--accent);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 6px 6px 0;
     }
     .p-tags {
       display: flex;
@@ -553,30 +621,82 @@
       border-radius: var(--r-card);
       padding: 1.5rem;
       display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      transition: border-color 0.2s;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s, transform 0.2s;
     }
     .cert-card:hover {
       border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+    }
+    .cert-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
     }
     .cert-icon-wrap {
       font-size: 1.5rem;
+      margin-top: -0.2rem;
     }
-    .cert-body {
+    .cert-title-info {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.15rem;
     }
     .cert-name {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-main);
+      line-height: 1.35;
     }
     .cert-provider {
       font-family: var(--font-mono);
       font-size: 0.68rem;
+      color: var(--accent);
+    }
+    .cert-validity {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
       color: var(--text-muted);
+    }
+    .cert-coverage {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* CODING PROFILES & LOGO GRID */
+    .profiles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.25rem;
+      border-radius: 100px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .profile-pill:hover {
+      border-color: var(--accent);
+      background-color: rgba(99, 102, 241, 0.05);
+    }
+    .profile-pill.placeholder {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .profile-pill.placeholder:hover {
+      border-color: var(--border);
+      background: none;
     }
 
     /* CONTACT SECTION & FORM */
@@ -606,6 +726,9 @@
       text-decoration: none;
       color: var(--text-muted);
       transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
     .contact-item-link:hover {
       color: var(--accent);
@@ -664,6 +787,28 @@
       margin-top: 0.5rem;
     }
 
+    /* Copy email interactive action */
+    .copy-email-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      align-self: flex-start;
+      margin-top: 0.25rem;
+    }
+    .copy-email-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
     /* FOOTER */
     footer {
       padding: 2.5rem 0;
@@ -700,7 +845,7 @@
         height: 200px;
       }
       .hero-title {
-        font-size: 2.4rem;
+        font-size: 2.2rem;
       }
       .timeline-item {
         grid-template-columns: 1fr;
@@ -732,9 +877,10 @@
       <a href="#hero" class="logo">HB<span>.</span></a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -749,14 +895,15 @@
             <div class="avail-dot"></div>
             Available for SDE internships &amp; opportunities
           </div>
-          <h1 class="hero-title">Hi, I'm <span>Harsh Bhardwaj</span>.</h1>
-          <p class="hero-subtitle">Software Engineer &amp; ML Developer</p>
+          <h1 class="hero-title">Building scalable software, intelligent data solutions, and <span>products that solve real problems.</span></h1>
+          <p class="hero-subtitle">Computer Science Engineer | Full-Stack Developer | Data Analytics &amp; AI/ML Enthusiast</p>
           <p class="hero-paragraph">
-            I'm a B.Tech Computer Science Engineering student at SRM IST (CGPA 9.02) specializing in systems architecture, enterprise backend development, and predictive intelligence models.
+            I’m Harsh Bhardwaj, a B.Tech Computer Science student at SRMIST with hands-on experience in full-stack development, data analytics, machine learning and cloud technologies. I enjoy turning ideas into functional products—from SaaS platforms and dashboards to analytics systems and intelligent applications.
           </p>
           <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">Explore Work ↓</a>
-            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+            <a href="https://github.com/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+            <a href="https://in.linkedin.com/in/harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
           </div>
         </div>
 
@@ -775,11 +922,11 @@
           <div class="stat-lbl">CGPA / 10</div>
         </div>
         <div class="stat-item">
-          <div class="stat-val">2+</div>
+          <div class="stat-val">2</div>
           <div class="stat-lbl">Internships</div>
         </div>
         <div class="stat-item">
-          <div class="stat-val">4+</div>
+          <div class="stat-val">8</div>
           <div class="stat-lbl">Projects Built</div>
         </div>
       </div>
@@ -796,10 +943,16 @@
       <div class="about-content">
         <div class="about-bio">
           <p>
-            I am a third-year Computer Science student at <strong>SRM Institute of Science &amp; Technology</strong>, committed to writing clean code and solving architectural problems.
+            I’m a Computer Science Engineering student at <strong>SRM Institute of Science and Technology</strong>, currently pursuing my B.Tech and graduating in 2027.
           </p>
           <p>
-            My background spans building <strong>robust SaaS platforms</strong>, implementing centralized state databases, and designing <strong>predictive machine learning pipelines</strong>. I strive to bridge the gap between high-level logic and performant backend APIs.
+            My interests sit at the intersection of software engineering, data and AI. I enjoy building complete applications—from designing the frontend and backend to working with databases, APIs, deployment and analytics.
+          </p>
+          <p>
+            I have worked on full-stack applications, SaaS products, analytics dashboards, machine-learning systems and cybersecurity-focused projects. My experience includes internships at Bharat Electronics Limited and Zidio Development, along with multiple personal and academic projects.
+          </p>
+          <p>
+            I’m particularly interested in building practical systems that combine good engineering with data-driven decision making.
           </p>
         </div>
         
@@ -807,136 +960,18 @@
           <div class="edu-card">
             <span class="edu-years">2023 – 2027</span>
             <div class="edu-school">SRM Institute of Science &amp; Technology</div>
-            <div class="edu-degree">B.Tech · Computer Science Engineering · CGPA 9.02</div>
+            <div class="edu-degree">B.Tech · Computer Science Engineering</div>
+            <div class="edu-years">CGPA: 9.02/10 · Chennai, TN</div>
           </div>
           <div class="edu-card">
-            <span class="edu-years">2021 – 2023</span>
+            <span class="edu-years">Graduated 2023</span>
             <div class="edu-school">Bal Bharti Public School</div>
-            <div class="edu-degree">High School (CBSE) · Noida, UP · Score: 81.6%</div>
+            <div class="edu-degree">Class XII — CBSE · Score: 81.6% · Noida, UP</div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE SECTION -->
-  <section id="experience" class="rev">
-    <div class="cw">
-      <div class="sec-header">
-        <span class="sec-eyebrow">02 / Journey</span>
-        <h2 class="sec-title">Work Experience</h2>
-      </div>
-      
-      <div class="timeline">
-        <!-- BEL Intern -->
-        <div class="timeline-item">
-          <div class="timeline-node"></div>
-          <div class="timeline-date">Jun – Jul 2025</div>
-          <div class="timeline-body">
-            <h3 class="role-title">Frontend Developer Intern</h3>
-            <div class="company-name">Bharat Electronics Limited (BEL) · Ghaziabad, India</div>
-            <ul class="exp-bullets">
-              <li>Designed and built modular radar simulation widgets in C++ using the Qt framework.</li>
-              <li>Optimized widget rendering arrays and signal mapping paths, resulting in a 25% decrease in developer simulation loop testing iterations.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Zidio Intern -->
-        <div class="timeline-item">
-          <div class="timeline-node"></div>
-          <div class="timeline-date">Aug – Nov 2025</div>
-          <div class="timeline-body">
-            <h3 class="role-title">Web Development Intern</h3>
-            <div class="company-name">Zidio Development · Remote</div>
-            <ul class="exp-bullets">
-              <li>Co-developed a collaborative, role-based content management portal using the MERN stack.</li>
-              <li>Optimized REST APIs and MongoDB lookup indexes, ensuring support for 200+ concurrent authors and reducing article latency by 70%.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS SECTION -->
-  <section id="projects" class="rev">
-    <div class="cw">
-      <div class="sec-header">
-        <span class="sec-eyebrow">03 / Portfolio</span>
-        <h2 class="sec-title">Selected Projects</h2>
-      </div>
-      
-      <div class="projects-grid">
-        <!-- Aures -->
-        <div class="p-card">
-          <span class="p-num">001 · SaaS Sync</span>
-          <h3 class="p-title">Aures SaaS Sync Platform</h3>
-          <p class="p-desc">
-            A production SaaS allowing engineers to compile profile states into a synchronized online landing card. Built using Symfony PHP, Next.js, and Azure PostgreSQL.
-          </p>
-          <div class="p-tags">
-            <span class="p-tag">Symfony</span>
-            <span class="p-tag">Next.js</span>
-            <span class="p-tag">PostgreSQL</span>
-            <span class="p-tag">Azure</span>
-          </div>
-          <div class="p-links">
-            <a href="https://aures.dev/" target="_blank" rel="noopener noreferrer" class="p-link">Live Site ↗</a>
-          </div>
-        </div>
-
-        <!-- GenePredict -->
-        <div class="p-card">
-          <span class="p-num">002 · Machine Learning</span>
-          <h3 class="p-title">GenePredict Alzheimer's System</h3>
-          <p class="p-desc">
-            A machine learning classification pipeline validating Alzheimer risk factors with 90% accuracy. Deployed via a lightweight Flask REST API interface.
-          </p>
-          <div class="p-tags">
-            <span class="p-tag">Python</span>
-            <span class="p-tag">Scikit-Learn</span>
-            <span class="p-tag">XGBoost</span>
-            <span class="p-tag">Flask</span>
-          </div>
-          <div class="p-links">
-            <a href="https://github.com/Harsh12bhardwaj/GenePredict" target="_blank" rel="noopener noreferrer" class="p-link">GitHub ↗</a>
-          </div>
-        </div>
-
-        <!-- UrbanScale -->
-        <div class="p-card">
-          <span class="p-num">003 · SIH Hackathon</span>
-          <h3 class="p-title">UrbanScale Engine</h3>
-          <p class="p-desc">
-            An algorithmic scoring service scoring regional amenity distributions for local urban planners, created for the Smart India Hackathon.
-          </p>
-          <div class="p-tags">
-            <span class="p-tag">React.js</span>
-            <span class="p-tag">Node.js</span>
-            <span class="p-tag">MongoDB</span>
-            <span class="p-tag">GIS Scorer</span>
-          </div>
-          <div class="p-links">
-            <a href="https://github.com/Harsh12bhardwaj/Urbanscale" target="_blank" rel="noopener noreferrer" class="p-link">GitHub ↗</a>
-          </div>
-        </div>
-
-        <!-- Blogging CMS -->
-        <div class="p-card">
-          <span class="p-num">004 · Content Portal</span>
-          <h3 class="p-title">Blogging CMS Platform</h3>
-          <p class="p-desc">
-            High-efficiency CMS portal incorporating caching arrays and Redis structures to decrease database request latencies for concurrent writers.
-          </p>
-          <div class="p-tags">
-            <span class="p-tag">React</span>
-            <span class="p-tag">Express.js</span>
-            <span class="p-tag">MongoDB</span>
-            <span class="p-tag">Redis</span>
-          </div>
-          <div class="p-links">
-            <a href="https://github.com/Harsh12bhardwaj/Blogging-Platform" target="_blank" rel="noopener noreferrer" class="p-link">GitHub ↗</a>
+          <div class="edu-card">
+            <span class="edu-years">Graduated 2021</span>
+            <div class="edu-school">Bal Bharti Public School</div>
+            <div class="edu-degree">Class X — CBSE · Score: 90.8% · Noida, UP</div>
           </div>
         </div>
       </div>
@@ -947,54 +982,345 @@
   <section id="skills" class="rev">
     <div class="cw">
       <div class="sec-header">
-        <span class="sec-eyebrow">04 / Tools</span>
+        <span class="sec-eyebrow">02 / Tools</span>
         <h2 class="sec-title">Technical Skills</h2>
       </div>
       
       <div class="skills-grid">
-        <!-- Languages -->
+        <!-- Programming Languages -->
         <div class="skills-col">
           <h3 class="skills-col-title">Languages</h3>
           <div class="skills-list">
-            <span class="skill-tag-badge">C++</span>
             <span class="skill-tag-badge">Python</span>
-            <span class="skill-tag-badge">Java</span>
             <span class="skill-tag-badge">JavaScript</span>
+            <span class="skill-tag-badge">Java</span>
+            <span class="skill-tag-badge">C++</span>
+            <span class="skill-tag-badge">C</span>
             <span class="skill-tag-badge">SQL</span>
           </div>
         </div>
 
-        <!-- Web Frameworks -->
+        <!-- Frontend -->
         <div class="skills-col">
-          <h3 class="skills-col-title">Web &amp; UI</h3>
+          <h3 class="skills-col-title">Frontend</h3>
           <div class="skills-list">
             <span class="skill-tag-badge">React.js</span>
             <span class="skill-tag-badge">Next.js</span>
+            <span class="skill-tag-badge">HTML / CSS</span>
+            <span class="skill-tag-badge">Bootstrap</span>
             <span class="skill-tag-badge">Tailwind CSS</span>
-            <span class="skill-tag-badge">HTML5 &amp; CSS3</span>
           </div>
         </div>
 
-        <!-- Backend & Databases -->
+        <!-- Backend & DB -->
         <div class="skills-col">
           <h3 class="skills-col-title">Backend &amp; DB</h3>
           <div class="skills-list">
             <span class="skill-tag-badge">Node.js</span>
             <span class="skill-tag-badge">Express.js</span>
-            <span class="skill-tag-badge">Symfony (PHP)</span>
+            <span class="skill-tag-badge">Flask</span>
+            <span class="skill-tag-badge">Symfony / PHP</span>
+            <span class="skill-tag-badge">REST APIs</span>
+            <span class="skill-tag-badge">MySQL</span>
             <span class="skill-tag-badge">PostgreSQL</span>
             <span class="skill-tag-badge">MongoDB</span>
+            <span class="skill-tag-badge">Supabase</span>
           </div>
         </div>
 
-        <!-- System & Tools -->
+        <!-- Data & Machine Learning -->
         <div class="skills-col">
-          <h3 class="skills-col-title">Tools &amp; Systems</h3>
+          <h3 class="skills-col-title">Data &amp; ML</h3>
           <div class="skills-list">
-            <span class="skill-tag-badge">Docker</span>
-            <span class="skill-tag-badge">Git &amp; GitHub</span>
-            <span class="skill-tag-badge">REST APIs</span>
-            <span class="skill-tag-badge">Postman</span>
+            <span class="skill-tag-badge">Pandas / NumPy</span>
+            <span class="skill-tag-badge">Scikit-learn</span>
+            <span class="skill-tag-badge">XGBoost</span>
+            <span class="skill-tag-badge">Feature Engineering</span>
+            <span class="skill-tag-badge">Time-Series Forecast</span>
+            <span class="skill-tag-badge">Power BI</span>
+            <span class="skill-tag-badge">Microsoft Excel</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Additional tech badge strip -->
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+        <h3 class="skills-col-title" style="margin-bottom: 0.75rem; border: none; padding: 0;">Infrastructure, Networking &amp; Methodologies</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <span class="p-tag">Microsoft Azure (VM, Service, Functions)</span>
+          <span class="p-tag">AWS Cloud</span>
+          <span class="p-tag">Docker</span>
+          <span class="p-tag">Vercel</span>
+          <span class="p-tag">Git / GitHub</span>
+          <span class="p-tag">TCP/IP</span>
+          <span class="p-tag">UDP Socket Programming</span>
+          <span class="p-tag">DNS</span>
+          <span class="p-tag">HTTP / HTTPS</span>
+          <span class="p-tag">Computer Networks</span>
+          <span class="p-tag">Cloud Security</span>
+          <span class="p-tag">SAP BTP</span>
+          <span class="p-tag">Agile / Scrum</span>
+          <span class="p-tag">Business Analytics</span>
+          <span class="p-tag">Financial Analytics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience" class="rev">
+    <div class="cw">
+      <div class="sec-header">
+        <span class="sec-eyebrow">03 / Journey</span>
+        <h2 class="sec-title">Work Experience</h2>
+      </div>
+      
+      <div class="timeline">
+        <!-- BEL Intern -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-date">Jun – Jul 2025</div>
+          <div class="timeline-body">
+            <h3 class="role-title">Software / Full-Stack Development Intern</h3>
+            <div class="company-name">Bharat Electronics Limited (BEL) · Ghaziabad, India</div>
+            <ul class="exp-bullets">
+              <li>Designed and implemented a radar and antenna simulation module in C++/Qt.</li>
+              <li>Built real-time GUI controls for antenna rotation speed and steering angle.</li>
+              <li>Worked on networking and communication components.</li>
+              <li>Implemented UDP-based communication protocols for reliable data exchange between control and monitoring modules.</li>
+              <li>Applied socket programming, protocol handling, and real-time communication principles.</li>
+              <li>Reduced system testing time by approximately 25% and improved responsiveness through networking and control integration.</li>
+            </ul>
+            <div class="exp-techs">
+              <span class="p-tag">C++</span>
+              <span class="p-tag">Qt</span>
+              <span class="p-tag">UDP</span>
+              <span class="p-tag">Socket Programming</span>
+              <span class="p-tag">Networking</span>
+              <span class="p-tag">GUI Development</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zidio Intern -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-date">Aug – Nov 2025</div>
+          <div class="timeline-body">
+            <h3 class="role-title">Web Development Intern</h3>
+            <div class="company-name">Zidio Development · Virtual</div>
+            <ul class="exp-bullets">
+              <li>Built and scaled a MERN-stack collaborative content management platform.</li>
+              <li>Implemented role-based access control and integrated REST APIs.</li>
+              <li>Built functionality supporting 200+ concurrent users, reducing publishing time by approximately 70%.</li>
+            </ul>
+            <div class="exp-techs">
+              <span class="p-tag">MongoDB</span>
+              <span class="p-tag">Express.js</span>
+              <span class="p-tag">React.js</span>
+              <span class="p-tag">Node.js</span>
+              <span class="p-tag">REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="rev">
+    <div class="cw">
+      <div class="sec-header">
+        <span class="sec-eyebrow">04 / Portfolio</span>
+        <h2 class="sec-title">Selected Projects</h2>
+      </div>
+      
+      <!-- Interactive Category Filter -->
+      <div class="filter-wrap">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+        <button class="filter-btn" data-filter="analytics">Data Analytics</button>
+        <button class="filter-btn" data-filter="ml">Machine Learning</button>
+        <button class="filter-btn" data-filter="cybersecurity">Cybersecurity</button>
+        <button class="filter-btn" data-filter="saas">SaaS</button>
+      </div>
+
+      <!-- TIER 1 - FEATURED PROJECTS -->
+      <span class="project-tier-title">Featured Products &amp; Systems (Tier 1)</span>
+      <div class="projects-grid">
+        <!-- Aures -->
+        <div class="p-card" data-cats="saas fullstack">
+          <span class="p-num">001 · Flagship Product (Dec 2025 - Present)</span>
+          <h3 class="p-title">Aures SaaS Sync Platform</h3>
+          <p class="p-desc">
+            A live SaaS platform that enables professionals to consolidate multiple resumes and portfolios into a single auto-updating professional profile accessible through a unique URL.
+          </p>
+          <div class="p-impact">
+            ⚡ Reduced manual profile update time by approximately 90%.
+          </div>
+          <div class="p-tags">
+            <span class="p-tag">Next.js</span>
+            <span class="p-tag">Symfony</span>
+            <span class="p-tag">PHP</span>
+            <span class="p-tag">PostgreSQL</span>
+            <span class="p-tag">Azure</span>
+            <span class="p-tag">Supabase</span>
+          </div>
+          <div class="p-links">
+            <a href="https://aures.dev/" target="_blank" rel="noopener noreferrer" class="p-link">Live Site ↗</a>
+          </div>
+        </div>
+
+        <!-- Hybrid Privacy Risk Detection -->
+        <div class="p-card" data-cats="cybersecurity ml analytics">
+          <span class="p-num">002 · Research Project (Jan 2026 - May 2026)</span>
+          <h3 class="p-title">Hybrid Privacy Risk Detection</h3>
+          <p class="p-desc">
+            A hybrid Android privacy-risk detection system that combines static code analysis with machine-learning-based risk prediction. Extracts permission arrays and suspicious APIs to classify apps into Low, Medium, and High threat ratings in a unified visual dashboard.
+          </p>
+          <div class="p-tags">
+            <span class="p-tag">Python</span>
+            <span class="p-tag">Scikit-learn</span>
+            <span class="p-tag">Random Forest</span>
+            <span class="p-tag">XGBoost</span>
+            <span class="p-tag">Static Code Analysis</span>
+            <span class="p-tag">Feature Engineering</span>
+            <span class="p-tag">REST APIs</span>
+            <span class="p-tag">Git</span>
+          </div>
+          <div class="p-links">
+            <a href="https://github.com/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="p-link">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Pharma Sales Forecasting -->
+        <div class="p-card" data-cats="ml analytics">
+          <span class="p-num">003 · Forecasting (Apr 2026 - Jul 2026)</span>
+          <h3 class="p-title">Pharma Sales Forecasting System</h3>
+          <p class="p-desc">
+            Pharmaceutical sales forecasting platform analyzing historical time-series logs to predict product demand across regions and categories. Incorporates features like trend decomposition and seasonality reports.
+          </p>
+          <div class="p-tags">
+            <span class="p-tag">Python</span>
+            <span class="p-tag">Pandas</span>
+            <span class="p-tag">Flask</span>
+            <span class="p-tag">Prophet</span>
+            <span class="p-tag">ARIMA</span>
+            <span class="p-tag">Time-Series</span>
+            <span class="p-tag">Data Visualization</span>
+          </div>
+          <div class="p-links">
+            <span class="p-link btn-disabled">GitHub (Internal Link)</span>
+          </div>
+        </div>
+
+        <!-- Excel Analytics Platform -->
+        <div class="p-card" data-cats="fullstack analytics">
+          <span class="p-num">004 · Data Analytics (Aug 2025 - Sep 2025)</span>
+          <h3 class="p-title">Excel Analytics Platform</h3>
+          <p class="p-desc">
+            A full-stack spreadsheet analytics system that ingests Excel data files and converts them into real-time, visual reporting dashboards on the web.
+          </p>
+          <div class="p-impact">
+            ⚡ Ingests 5,000+ rows/upload, sub-200ms API response, and cuts analysis cycles by ~70%.
+          </div>
+          <div class="p-tags">
+            <span class="p-tag">React.js</span>
+            <span class="p-tag">Python</span>
+            <span class="p-tag">Flask</span>
+            <span class="p-tag">Pandas</span>
+            <span class="p-tag">Excel</span>
+            <span class="p-tag">Data Visualization</span>
+          </div>
+          <div class="p-links">
+            <span class="p-link btn-disabled">GitHub (Internal Link)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 2 - OTHER PROJECTS -->
+      <span class="project-tier-title">Data Analytics &amp; Supporting Systems (Tier 2)</span>
+      <div class="projects-grid">
+        <!-- SQL Sales -->
+        <div class="p-card" data-cats="analytics">
+          <span class="p-num">005 · Business Intelligence (Jan 2026 - Jun 2026)</span>
+          <h3 class="p-title">SQL Sales &amp; Business Analytics</h3>
+          <p class="p-desc">
+            Advanced relational query project analyzing sales metrics, average order values, and customer lifetime value cohorts to construct actionable commercial insights.
+          </p>
+          <div class="p-tags">
+            <span class="p-tag">SQL</span>
+            <span class="p-tag">MySQL</span>
+            <span class="p-tag">PostgreSQL</span>
+            <span class="p-tag">Window Functions</span>
+            <span class="p-tag">CTEs</span>
+            <span class="p-tag">Cohort Analysis</span>
+          </div>
+          <div class="p-links">
+            <span class="p-link btn-disabled">Code Repository (Private)</span>
+          </div>
+        </div>
+
+        <!-- Mutual Fund -->
+        <div class="p-card" data-cats="analytics">
+          <span class="p-num">006 · Financial Analytics (Oct 2025 - Dec 2025)</span>
+          <h3 class="p-title">Mutual Fund Portfolio Analytics</h3>
+          <p class="p-desc">
+            Interactive analytical investment dashboard parsing over 2,500 mutual fund schemas to compute fund risk metrics, expense ratios, and historical category growth trends.
+          </p>
+          <div class="p-tags">
+            <span class="p-tag">Python</span>
+            <span class="p-tag">Pandas</span>
+            <span class="p-tag">Scikit-learn</span>
+            <span class="p-tag">Power BI</span>
+            <span class="p-tag">Microsoft Excel</span>
+          </div>
+          <div class="p-links">
+            <span class="p-link btn-disabled">Dashboard Files (Internal)</span>
+          </div>
+        </div>
+
+        <!-- Blogging CMS -->
+        <div class="p-card" data-cats="fullstack">
+          <span class="p-num">007 · CMS Architecture (Jul 2025 - Dec 2025)</span>
+          <h3 class="p-title">Blogging &amp; CMS Platform</h3>
+          <p class="p-desc">
+            Scalable multi-author blogging ecosystem implementing optimized component structures and database routes to manage concurrent writer loads.
+          </p>
+          <div class="p-impact">
+            ⚡ Supports ~200 authors with a 60% reduction in page load latency.
+          </div>
+          <div class="p-tags">
+            <span class="p-tag">Java</span>
+            <span class="p-tag">MySQL</span>
+            <span class="p-tag">React.js</span>
+            <span class="p-tag">Node.js</span>
+            <span class="p-tag">Express.js</span>
+            <span class="p-tag">MongoDB</span>
+          </div>
+          <div class="p-links">
+            <a href="https://github.com/Harsh12bhardwaj/Blogging-Platform" target="_blank" rel="noopener noreferrer" class="p-link">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Urbanscale -->
+        <div class="p-card" data-cats="fullstack">
+          <span class="p-num">008 · SIH Hackathon (Aug 2024 - Dec 2024)</span>
+          <h3 class="p-title">UrbanScale Recommendation Engine</h3>
+          <p class="p-desc">
+            A full-stack destination scorer that maps local amenity arrays against custom user criteria, built and presented for the Smart India Hackathon.
+          </p>
+          <div class="p-impact">
+            ⚡ Reduced destination decision-making times by roughly 70%.
+          </div>
+          <div class="p-tags">
+            <span class="p-tag">React.js</span>
+            <span class="p-tag">Node.js</span>
+            <span class="p-tag">Express.js</span>
+            <span class="p-tag">MongoDB</span>
+          </div>
+          <div class="p-links">
+            <a href="https://github.com/Harsh12bhardwaj/Urbanscale" target="_blank" rel="noopener noreferrer" class="p-link">GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -1010,29 +1336,151 @@
       </div>
       
       <div class="certs-grid">
+        <!-- Cert 1 -->
         <div class="cert-card">
-          <div class="cert-icon-wrap">🛡️</div>
-          <div class="cert-body">
-            <div class="cert-name">SAP Certified ABAP Cloud Developer</div>
-            <div class="cert-provider">SAP Cloud Platform Back-End Development</div>
+          <div class="cert-header">
+            <span class="cert-icon-wrap">☁️</span>
+            <div class="cert-title-info">
+              <span class="cert-name">AWS Certified Cloud Practitioner</span>
+              <span class="cert-provider">Amazon Web Services (AWS)</span>
+              <span class="cert-validity">Issued: Aug 2026 · Valid to Aug 2029</span>
+            </div>
           </div>
+          <p class="cert-coverage">Foundational AWS knowledge covering cloud services, architecture, security, networking, storage, pricing and deployment best practices.</p>
         </div>
 
+        <!-- Cert 2 -->
         <div class="cert-card">
-          <div class="cert-icon-wrap">☁️</div>
-          <div class="cert-body">
-            <div class="cert-name">AWS Academy Foundations</div>
-            <div class="cert-provider">Cloud Architecture &amp; IAM Foundations</div>
+          <div class="cert-header">
+            <span class="cert-icon-wrap">🤖</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Generative AI Associate Developer</span>
+              <span class="cert-provider">SAP</span>
+              <span class="cert-validity">Issued: Jul 2026</span>
+            </div>
           </div>
+          <p class="cert-coverage">Covers SAP Business AI applications, prompt engineering techniques, LLM integrations, and enterprise intelligence tools.</p>
         </div>
 
+        <!-- Cert 3 -->
         <div class="cert-card">
-          <div class="cert-icon-wrap">☕</div>
-          <div class="cert-body">
-            <div class="cert-name">NPTEL Programming Elite Certs</div>
-            <div class="cert-provider">Java Core, DBMS, Machine Learning (IIT)</div>
+          <div class="cert-header">
+            <span class="cert-icon-wrap">🛡️</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Back-End Developer — ABAP Cloud</span>
+              <span class="cert-provider">SAP (Exam C_ABAPD_2601)</span>
+              <span class="cert-validity">Issued: Apr 2026 · Valid to Apr 2027</span>
+            </div>
           </div>
+          <p class="cert-coverage">Validates capability in writing enterprise-grade ABAP Cloud business applications and extensions on SAP BTP.</p>
         </div>
+
+        <!-- Cert 4 -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon-wrap">🧠</span>
+            <div class="cert-title-info">
+              <span class="cert-name">ML Foundations Graduate</span>
+              <span class="cert-provider">AWS Academy</span>
+              <span class="cert-validity">Issued: May 2025</span>
+            </div>
+          </div>
+          <p class="cert-coverage">Covers supervised and unsupervised learning algorithms, model validation loops, and machine learning pipeline deployments.</p>
+        </div>
+
+        <!-- Cert 5 -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon-wrap">📊</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Data Engineering Graduate</span>
+              <span class="cert-provider">AWS Academy</span>
+              <span class="cert-validity">Issued: Feb 2025</span>
+            </div>
+          </div>
+          <p class="cert-coverage">Covers design of scalable ETL pipelines, cloud storage configurations, database schemas, and analytic pipeline integrations.</p>
+        </div>
+
+        <!-- Cert 6 -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon-wrap">☁️</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Cloud Foundations Graduate</span>
+              <span class="cert-provider">AWS Academy</span>
+              <span class="cert-validity">Issued: Mar 2025</span>
+            </div>
+          </div>
+          <p class="cert-coverage">AWS core service operations, networking infrastructure, user security layers, and storage resource scheduling.</p>
+        </div>
+
+        <!-- Cert 7 -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon-wrap">☕</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Programming in Java (Elite)</span>
+              <span class="cert-provider">NPTEL (IIT Kharagpur)</span>
+              <span class="cert-validity">Issued: Oct 2024</span>
+            </div>
+          </div>
+          <p class="cert-coverage">Java programming paradigms, thread concurrency configurations, object-oriented encapsulation, and exception handling.</p>
+        </div>
+
+        <!-- Cert 8 -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon-wrap">🗄️</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Introduction to Database Systems</span>
+              <span class="cert-provider">NPTEL (IIT Madras)</span>
+              <span class="cert-validity">Issued: Apr 2025</span>
+            </div>
+          </div>
+          <p class="cert-coverage">Relational database normalization models, SQL data querying, transaction concurrency mechanisms, and data indexes.</p>
+        </div>
+
+        <!-- Cert 9 -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon-wrap">⚙️</span>
+            <div class="cert-title-info">
+              <span class="cert-name">Introduction to Machine Learning</span>
+              <span class="cert-provider">NPTEL (IIT Madras)</span>
+              <span class="cert-validity">Issued: Oct 2025</span>
+            </div>
+          </div>
+          <p class="cert-coverage">Supervised regression and classification algorithms, feature pre-processing methods, and ML classifier scoring metrics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODING PROFILES & LANGUAGES SECTION -->
+  <section id="profiles" class="rev">
+    <div class="cw">
+      <div class="sec-header">
+        <span class="sec-eyebrow">06 / Connections</span>
+        <h2 class="sec-title">Coding Profiles &amp; Languages</h2>
+      </div>
+      <div>
+        <h3 class="skills-col-title" style="margin-bottom: 0.5rem; border: none; padding: 0;">Verified Directories</h3>
+        <div class="profiles-grid">
+          <a href="https://github.com/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="profile-pill">GitHub ↗</a>
+          <a href="https://in.linkedin.com/in/harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="profile-pill">LinkedIn ↗</a>
+          <span class="profile-pill placeholder">LeetCode (Available Soon)</span>
+          <span class="profile-pill placeholder">HackerRank (Available Soon)</span>
+          <span class="profile-pill placeholder">CodeChef (Available Soon)</span>
+          <span class="profile-pill placeholder">HackerEarth (Available Soon)</span>
+        </div>
+      </div>
+      
+      <div style="margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+        <h3 class="skills-col-title" style="margin-bottom: 0.5rem; border: none; padding: 0;">Languages Spoken</h3>
+        <ul style="list-style: none; display: flex; gap: 2rem; font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-muted);">
+          <li>🗣️ English — Professional Working Proficiency</li>
+          <li>🗣️ Hindi — Native Proficiency</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1041,19 +1489,23 @@
   <section id="contact" class="rev" style="border-bottom: none;">
     <div class="cw">
       <div class="sec-header">
-        <span class="sec-eyebrow">06 / Message</span>
+        <span class="sec-eyebrow">07 / Message</span>
         <h2 class="sec-title">Let's connect</h2>
       </div>
       
       <div class="contact-grid">
         <div class="contact-info">
           <p class="contact-tagline">
-            Always open to discussing SDE internships, full-stack pipelines, or ML classifications.
+            Let's build something meaningful.
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+            Whether it's a software product, analytics system, machine-learning project or a new idea, I'm always interested in building and learning.
           </p>
           <div class="contact-details">
-            <a href="mailto:hbhardwaj283@gmail.com" class="contact-item-link">hbhardwaj283@gmail.com</a>
-            <a href="https://linkedin.com/in/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="contact-item-link">LinkedIn ↗</a>
-            <a href="https://github.com/Harsh12bhardwaj" target="_blank" rel="noopener noreferrer" class="contact-item-link">GitHub ↗</a>
+            <a href="mailto:hb7945@srmist.edu.in" class="contact-item-link">📧 hb7945@srmist.edu.in</a>
+            <a href="tel:+918527974834" class="contact-item-link">📞 +91 8527974834</a>
+            <button class="copy-email-btn" id="copy-email-trigger">📋 Copy Email Address</button>
+            <span id="copy-status" style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; margin-top: 0.2rem; display: none;">Copied to clipboard!</span>
           </div>
         </div>
 
@@ -1155,6 +1607,59 @@
       } else {
         header.classList.remove('scrolled');
       }
+    });
+
+    /* =========================================================================
+       INTERACTIVE PROJECTS FILTERING
+       ========================================================================= */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.p-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle active button class
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cat = btn.dataset.filter;
+        
+        projectCards.forEach(card => {
+          const cardCats = card.dataset.cats.split(' ');
+          if (cat === 'all' || cardCats.includes(cat)) {
+            card.style.display = 'flex';
+            // Slight delay for CSS transitions
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            }, 10);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            // Hide from layout after transition completes
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 250);
+          }
+        });
+      });
+    });
+
+    /* =========================================================================
+       COPY TO CLIPBOARD INTERACTION
+       ========================================================================= */
+    const copyTrigger = document.getElementById('copy-email-trigger');
+    const copyStatus = document.getElementById('copy-status');
+
+    copyTrigger.addEventListener('click', () => {
+      const email = "hb7945@srmist.edu.in";
+      navigator.clipboard.writeText(email).then(() => {
+        copyStatus.style.display = "inline-block";
+        setTimeout(() => {
+          copyStatus.style.display = "none";
+        }, 2000);
+      }).catch(err => {
+        console.error("Could not copy email: ", err);
+      });
     });
 
     /* =========================================================================
